@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jason’s Quilts (Not Quails)</title>
+  <meta name="description" content="A completely serious, definitely-not-a-quail-farm website for Jason’s premium quilts. Hand-stitched heirlooms since...basically yesterday." />
+  <style>
+    :root{
+      --bg:#0b0f14;           /* Deep slate */
+      --elev:#121822;         /* Card bg */
+      --text:#e6edf3;         /* Primary text */
+      --muted:#9fb0c3;        /* Secondary text */
+      --brand:#78ffd6;        /* Mint */
+      --brand-2:#a8e6ff;      /* Light cyan */
+      --accent:#ff8ba7;       /* Rosy */
+      --warn:#ffd166;         /* Gold */
+      --ok:#7cf29a;           /* Green */
+      --danger:#ff6b6b;       /* Red */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --radius-lg: 28px;
+      --pad: clamp(1rem, 2vw, 2rem);
+      --max: 1200px;
+    }
+    html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif}
+    a{color:var(--brand)}
+    header{position:sticky;top:0;backdrop-filter: blur(8px);background:linear-gradient(180deg, rgba(11,15,20,.85), rgba(11,15,20,.6));border-bottom:1px solid rgba(255,255,255,.06);z-index:20}
+    .nav{max-width:var(--max);margin:auto;display:flex;align-items:center;gap:1rem;padding: .6rem var(--pad)}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.3px}
+    .logo svg{width:36px;height:36px}
+    .sp{flex:1}
+    .nav a{display:inline-block;padding:.5rem .8rem;border-radius:999px;text-decoration:none;color:var(--text);opacity:.8}
+    .nav a:hover{opacity:1;background:rgba(255,255,255,.06)}
+
+    .banner{display:flex;gap:.8rem;align-items:center;justify-content:center;padding:.55rem; font-size:.95rem; background:linear-gradient(90deg, rgba(255,219,77,.15), rgba(120,255,214,.15)); border-bottom:1px solid rgba(255,255,255,.06)}
+    .badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);padding:.15rem .6rem;border-radius:999px;font-size:.8rem}
+
+    .hero{position:relative;overflow:hidden}
+    .hero-inner{max-width:var(--max);margin:auto;padding: clamp(2rem, 5vw, 5rem) var(--pad)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1rem,3vw,2rem)}
+    @media (max-width: 900px){.hero-grid{grid-template-columns:1fr}}
+    .hero h1{font-size:clamp(2rem, 4vw + 1rem, 4rem); line-height:1.1;margin:.2rem 0}
+    .lead{color:var(--muted);max-width:50ch}
+    .cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+    .btn{border:0;border-radius:999px;padding:.85rem 1.2rem;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#071017;box-shadow: var(--shadow)}
+    .btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.18)}
+    .hero-art{background:radial-gradient(1200px 600px at 80% -5%, rgba(120,255,214,.25), transparent 60%), radial-gradient(1000px 500px at -10% 80%, rgba(168,230,255,.25), transparent 60%)}
+    .quilt-hero{aspect-ratio:1.1/1;border-radius:var(--radius-lg);background:conic-gradient(from 45deg, #1c2533 0 25%, #2a3648 0 50%, #1c2533 0 75%, #2a3648 0 100%);position:relative;box-shadow: var(--shadow);border:1px solid rgba(255,255,255,.08)}
+    .patches{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:3px;padding:3px}
+    .patches div{border-radius:6px;background:repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 6px, rgba(255,255,255,.02) 6px 12px)}
+    .stamp{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.45);border:1px dashed rgba(255,255,255,.25);padding:.35rem .6rem;border-radius:8px;font-size:.8rem}
+
+    main{max-width:var(--max);margin:auto;padding: 0 var(--pad)}
+
+    /* Cards / sections */
+    .section{margin: clamp(2rem, 6vw, 5rem) 0}
+    .section h2{font-size: clamp(1.6rem, 2.2vw + 1rem, 2.4rem);margin:.2rem 0 1rem}
+    .kicker{color:var(--warn);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+
+    .grid{display:grid;gap:1rem}
+    .grid.cols-3{grid-template-columns: repeat(3, 1fr)}
+    .grid.cols-2{grid-template-columns: repeat(2, 1fr)}
+    @media (max-width: 1000px){.grid.cols-3{grid-template-columns: repeat(2, 1fr)}}
+    @media (max-width: 640px){.grid.cols-3,.grid.cols-2{grid-template-columns: 1fr}}
+
+    .card{background:var(--elev);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow: var(--shadow);overflow:hidden}
+    .card .body{padding:1rem}
+
+    .product-art{aspect-ratio: 4/3;background:linear-gradient(135deg, #1a2230,#0e141e);display:grid;place-items:center}
+    .mini-quilt{width:82%;height:82%;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:2px}
+    .mini-quilt div{border-radius:4px}
+
+    .price{font-weight:800;font-size:1.15rem}
+    .pill{display:inline-flex;gap:.4rem;align-items:center;padding:.2rem .6rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:.8rem;color:var(--muted)}
+
+    .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+
+    /* Configurator */
+    .config{display:grid;grid-template-columns: 1fr 1fr;gap:1rem}
+    @media (max-width: 900px){.config{grid-template-columns: 1fr}}
+    .controls{background:var(--elev);padding:1rem;border-radius:var(--radius);border:1px solid rgba(255,255,255,.08)}
+    label{display:block;margin:.6rem 0 .3rem;color:var(--muted);font-weight:600}
+    select,.input, textarea{width:100%;padding:.75rem;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#0a1018;color:var(--text)}
+    .preview{background:var(--elev);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);display:grid;place-items:center;min-height:340px;position:relative}
+    .preview .tag{position:absolute;top:12px;right:12px;}
+
+    /* Testimonials */
+    .quote{padding:1rem;border-left:4px solid var(--brand);background:rgba(120,255,214,.07);border-radius:12px}
+
+    /* FAQ */
+    details{background:var(--elev);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.8rem}
+    summary{cursor:pointer;font-weight:700}
+
+    /* Forms */
+    form .row > *{flex:1 1 240px}
+    form .actions{display:flex;gap:.6rem;margin-top:1rem}
+
+    /* Footer */
+    footer{margin-top:4rem;padding:2rem var(--pad);background:linear-gradient(180deg, rgba(255,255,255,.03), transparent)}
+    .footgrid{display:grid;grid-template-columns: 2fr 1fr 1fr;gap:1rem;max-width:var(--max);margin:auto}
+    @media (max-width: 900px){.footgrid{grid-template-columns: 1fr}}
+    .tiny{font-size:.85rem;color:var(--muted)}
+
+    /* Confetti */
+    .confetti{pointer-events:none;position:fixed;inset:0;overflow:hidden}
+    .confetto{position:absolute;top:-10px;width:10px;height:14px;background:var(--brand);opacity:.9;transform: rotate(15deg);border-radius:2px}
+    @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+    /* Quail Mode (Easter egg) */
+    .quail-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1);padding:.6rem 1rem;border-radius:12px;display:none;align-items:center;gap:.6rem;z-index:40}
+    .quail{position:fixed;left:-80px;bottom:90px;font-size:32px;filter: drop-shadow(0 6px 10px rgba(0,0,0,.4));display:none}
+    .waddle{animation: waddle 12s linear infinite}
+    @keyframes waddle{to{left:110%}}
+
+    /* Utility */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <div class="confetti" aria-hidden="true"></div>
+  <div class="quail-banner" id="quailBanner" role="status" aria-live="polite">🪶 No quails here — just exceptionally cozy quilts.</div>
+  <div class="quail" id="quailBird" aria-hidden="true">🦃</div>
+
+  <header>
+    <div class="banner">
+      <span class="badge" title="Public Service Announcement">PSA</span>
+      Clarification: We sell <strong>quilts</strong>, not <em>quails</em>. (It happens.)
+    </div>
+    <nav class="nav" aria-label="Main">
+      <div class="logo" aria-label="Jason’s Quilts logo">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="10" fill="#1e2a39" stroke="#3a4b62"/>
+          <g>
+            <rect x="12" y="12" width="16" height="16" rx="3" fill="#78ffd6"/>
+            <rect x="28" y="12" width="16" height="16" rx="3" fill="#a8e6ff"/>
+            <rect x="44" y="12" width="8" height="16" rx="3" fill="#ff8ba7"/>
+            <rect x="12" y="28" width="24" height="24" rx="3" fill="#2b3950"/>
+            <rect x="36" y="28" width="16" height="24" rx="3" fill="#78ffd6"/>
+          </g>
+        </svg>
+        <span>Jason’s Quilts</span>
+        <span class="badge" aria-label="Not quails">Not Quails</span>
+      </div>
+      <span class="sp"></span>
+      <a href="#shop">Shop</a>
+      <a href="#build">Build-a-Quilt</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <section class="hero hero-art" id="home">
+    <div class="hero-inner">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">Family-owned (by Jason) • Est. last Tuesday</p>
+          <h1>Hand‑stitched heirlooms. <span class="muted">Zero birds involved.</span></h1>
+          <p class="lead">Welcome to Jason’s Quilts — the internet’s coziest misunderstanding. Whether you misread a text or you’re just into top‑tier textiles, you’re in the right nest — er, place.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#shop">Shop our quilts</a>
+            <a class="btn btn-ghost" href="#about">Read our (slightly embarrassing) story</a>
+          </div>
+          <p class="muted" style="margin-top:.6rem">*Absolutely no quails were raised in the making of these quilts.</p>
+        </div>
+        <div class="quilt-hero">
+          <div class="patches" id="heroPatches" aria-hidden="true"></div>
+          <div class="stamp">Signature: “Flying Geese” pattern (ironically bird‑themed)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- SHOP -->
+    <section id="shop" class="section">
+      <p class="kicker">Best Sellers</p>
+      <h2>Cozy picks from the showroom</h2>
+      <div class="grid cols-3" id="products" aria-live="polite"></div>
+    </section>
+
+    <!-- CONFIGURATOR -->
+    <section id="build" class="section">
+      <p class="kicker">Build‑a‑Quilt</p>
+      <h2>Design your dream quilt</h2>
+      <div class="config">
+        <div class="controls" aria-labelledby="cfg-title">
+          <h3 id="cfg-title" class="sr-only">Quilt Configurator Controls</h3>
+          <label for="size">Size</label>
+          <select id="size">
+            <option value="Twin">Twin</option>
+            <option value="Queen" selected>Queen</option>
+            <option value="King">King</option>
+          </select>
+
+          <label for="palette">Palette</label>
+          <select id="palette">
+            <option value="Warm">Warm</option>
+            <option value="Cool" selected>Cool</option>
+            <option value="Neutral">Neutral</option>
+            <option value="Chaos">Designer’s Choice (Chaos)</option>
+          </select>
+
+          <label for="pattern">Pattern</label>
+          <select id="pattern">
+            <option>Log Cabin</option>
+            <option>Chevron</option>
+            <option selected>Flying Geese</option>
+            <option>Bear Paw</option>
+            <option>Irish Chain</option>
+            <option>Jason’s Mystery</option>
+          </select>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="genPreview">Generate preview</button>
+            <button class="btn btn-ghost" id="genName" title="Quilt name generator">Name it</button>
+          </div>
+          <p class="muted" id="priceLine" style="margin-top:.6rem">Estimated price: <strong class="price" id="estPrice">$289</strong></p>
+          <p class="muted" id="nameLine">Suggested name: <strong id="quiltName">Mint Condition</strong></p>
+        </div>
+        <div class="preview" aria-label="Quilt preview">
+          <div class="tag pill">Live preview</div>
+          <svg id="previewSVG" viewBox="0 0 300 220" width="88%" height="88%" role="img" aria-label="Generated quilt pattern" style="border-radius:12px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.06)"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" aria-labelledby="what-people-say">
+      <p class="kicker">Praise & Puns</p>
+      <h2 id="what-people-say">What people are saying</h2>
+      <div class="grid cols-3">
+        <div class="card"><div class="body">
+          <p class="quote">“I ordered a <em>quilt</em> and got a quilt. Five stars for accuracy.”</p>
+          <p class="muted">— Pat (who can read texts correctly)</p>
+        </div></div>
+        <div class="card"><div class="body">
+          <p class="quote">“Coziest blanket ever. No chirping. 10/10 would tuck in again.”</p>
+          <p class="muted">— Taylor</p>
+        </div></div>
+        <div class="card"><div class="body">
+          <p class="quote">“The ‘Flying Geese’ pattern really ruffled my feathers (in a good way).”</p>
+          <p class="muted">— Jordan</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <p class="kicker">FAQ</p>
+      <h2>Frequently Asked Quilts</h2>
+      <div class="grid cols-2">
+        <details open>
+          <summary>Do you sell live quails?</summary>
+          <p>No. We sell quilts. Fabric rectangles. Cozy squares. Zero feathers (well, unless you choose down fill, which is still not a quail).</p>
+        </details>
+        <details>
+          <summary>Where are your quilts made?</summary>
+          <p>Right here in Jason’s studio, adjacent to a whiteboard that says “<em>QUILTS ≠ QUAILS</em>”.</p>
+        </details>
+        <details>
+          <summary>What’s your lead time?</summary>
+          <p>Most made-to-order quilts ship in 1–2 weeks. Rush service available if the group chat keeps roasting you.</p>
+        </details>
+        <details>
+          <summary>Care instructions?</summary>
+          <p>Gentle cycle, cold water, air dry or low heat. Do not incubate. That’s for eggs. We don’t have those either.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT / NEWSLETTER -->
+    <section id="contact" class="section">
+      <p class="kicker">Stay in the Loop</p>
+      <h2>Contact & Newsletter</h2>
+      <div class="grid cols-2">
+        <form id="nlForm" aria-labelledby="newsletter-title">
+          <h3 id="newsletter-title">Join our cozy newsletter</h3>
+          <p class="muted">No spam, only stitches. Maybe a pun.</p>
+          <label for="email">Email</label>
+          <input id="email" class="input" required type="email" placeholder="you@example.com" />
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+            <button class="btn btn-ghost" type="reset">Reset</button>
+          </div>
+          <p id="nlMsg" class="muted" role="status" aria-live="polite"></p>
+        </form>
+
+        <form id="contactForm" aria-labelledby="contact-title">
+          <h3 id="contact-title">Send Jason a message</h3>
+          <div class="row">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" class="input" required placeholder="Your name" />
+            </div>
+            <div>
+              <label for="cemail">Email</label>
+              <input id="cemail" type="email" class="input" required placeholder="you@example.com" />
+            </div>
+          </div>
+          <label for="msg">Message</label>
+          <textarea id="msg" rows="5" placeholder="Tell us about your dream quilt (or your quail confusion)."></textarea>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Send</button>
+            <button class="btn btn-ghost" type="reset">Clear</button>
+          </div>
+          <p id="contactMsg" class="muted" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <p class="kicker">Our Story</p>
+      <h2>From misread text to micro‑empire</h2>
+      <div class="card"><div class="body">
+        <p>It started with a message: “Jason’s <strong>raising quails</strong>.” Exceptit was read as “Jason’s <em>making quilts</em>.” </p>
+        <p>Our mission is simple: craft heirloom‑quality quilts, deliver maximum coziness, and reduce bird‑related customer service tickets to zero.</p>
+      </div></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footgrid">
+      <div>
+        <div class="logo" style="margin-bottom:.6rem">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:28px;height:28px">
+            <rect x="4" y="4" width="56" height="56" rx="10" fill="#1e2a39" stroke="#3a4b62"/>
+            <g>
+              <rect x="12" y="12" width="16" height="16" rx="3" fill="#78ffd6"/>
+              <rect x="28" y="12" width="16" height="16" rx="3" fill="#a8e6ff"/>
+              <rect x="44" y="12" width="8" height="16" rx="3" fill="#ff8ba7"/>
+            </g>
+          </svg>
+          <strong>Jason’s Quilts</strong>
+        </div>
+        <p class="tiny">© <span id="year"></span> Jason’s Quilts. All stitches reserved. Legally distinct from any and all game birds.</p>
+        <p class="tiny">Press inquiries: press@jasonsquilts.example</p>
+      </div>
+      <div>
+        <p class="muted">Quick links</p>
+        <p><a href="#shop">Shop</a> · <a href="#build">Configurator</a> · <a href="#faq">FAQ</a></p>
+      </div>
+      <div>
+        <p class="muted">Disclaimers</p>
+        <p class="tiny">No quails were harmed, hired, or housed. If you came here for birds, we recommend binoculars and a field guide.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Utilities ---
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => [...el.querySelectorAll(sel)];
+    const rand = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+
+    // --- Hero patchwork ---
+    const heroPatches = document.getElementById('heroPatches');
+    const heroColors = ['#203047','#2f415a','#78ffd6','#a8e6ff','#ff8ba7','#22324a','#1b2638'];
+    for(let i=0;i<36;i++){
+      const d=document.createElement('div');
+      d.style.background = Math.random() < .35
+        ? `linear-gradient(135deg, ${heroColors[rand(0,heroColors.length-1)]}, ${heroColors[rand(0,heroColors.length-1)]})`
+        : d.style.background;
+      heroPatches.appendChild(d);
+    }
+
+    // --- Products (fake catalog) ---
+    const products = [
+      {name:'The Bobwhite Bedspread', tag:'Featherweight (no birds)', price:199},
+      {name:'Midnight Log Cabin', tag:'Classic • Cozy', price:279},
+      {name:'Flying Geese (ironic)', tag:'Best seller', price:329},
+      {name:'Quilt of Holding', tag:'+10 Warmth', price:249},
+      {name:'Pastel Power Nap', tag:'Soft & serene', price:219},
+      {name:'Jason’s Mystery Box', tag:'Trust the stitch', price:299}
+    ];
+
+    const paletteChips = [
+      ['#78ffd6','#1f2a3a','#a8e6ff','#ff8ba7','#2b3950','#17202c'],
+      ['#ffcf99','#ff8ba7','#ffe066','#ffd6e0','#ffbdba','#2b3950'],
+      ['#cbd5e1','#94a3b8','#e2e8f0','#64748b','#475569','#1e293b']
+    ];
+
+    const makeMiniQuilt = () => {
+      const wrap = document.createElement('div');
+      wrap.className = 'mini-quilt';
+      const colors = paletteChips[rand(0,paletteChips.length-1)];
+      for(let i=0;i<36;i++){
+        const p=document.createElement('div');
+        p.style.background = colors[rand(0,colors.length-1)];
+        wrap.appendChild(p);
+      }
+      return wrap;
+    };
+
+    const productsEl = document.getElementById('products');
+    let cartCount=0;
+
+    const confettiRoot = document.querySelector('.confetti');
+    function confettiBurst(x=window.innerWidth/2){
+      for(let i=0;i<50;i++){
+        const c=document.createElement('div');
+        c.className='confetto';
+        const left = x + rand(-60,60);
+        c.style.left= left + 'px';
+        c.style.background=["#78ffd6","#a8e6ff","#ff8ba7","#ffd166","#7cf29a"][rand(0,4)];
+        c.style.animation = `fall ${rand(900,1600)}ms linear forwards`;
+        c.style.transform = `translateY(-10px) rotate(${rand(-40,40)}deg)`;
+        confettiRoot.appendChild(c);
+        setTimeout(()=> c.remove(), 2000);
+      }
+    }
+
+    function renderProducts(){
+      productsEl.innerHTML='';
+      products.forEach((p,i)=>{
+        const card = document.createElement('article');
+        card.className='card';
+        card.innerHTML = `
+          <div class="product-art" aria-hidden="true"></div>
+          <div class="body">
+            <h3>${p.name}</h3>
+            <p class="muted">${p.tag}</p>
+            <div class="row" style="justify-content:space-between;margin-top:.6rem">
+              <span class="price">$${p.price}</span>
+              <span class="pill" aria-label="Free shipping">🚚 Free ship</span>
+            </div>
+            <div class="row" style="justify-content:flex-end;margin-top:.8rem">
+              <button class="btn btn-primary" data-add="${i}">Add to cart</button>
+            </div>
+          </div>`;
+        const art = card.querySelector('.product-art');
+        art.appendChild(makeMiniQuilt());
+        productsEl.appendChild(card);
+      });
+      productsEl.addEventListener('click', (e)=>{
+        const btn = e.target.closest('button[data-add]');
+        if(!btn) return;
+        cartCount++;
+        confettiBurst(e.clientX || window.innerWidth/2);
+        btn.textContent = 'Added ✓ ('+cartCount+')';
+        setTimeout(()=> btn.textContent='Add to cart', 1500);
+      });
+    }
+    renderProducts();
+
+    // --- Configurator ---
+    const sizeEl=$('#size'), paletteEl=$('#palette'), patternEl=$('#pattern');
+    const priceEl=$('#estPrice'), nameEl=$('#quiltName');
+    const previewSVG=$('#previewSVG');
+
+    function priceCalc(){
+      const base = 199;
+      const sizeMult = {Twin:0, Queen:60, King:110}[sizeEl.value] || 0;
+      const patternMult = { 'Log Cabin':30,'Chevron':40,'Flying Geese':50,'Bear Paw':55,'Irish Chain':45, "Jason’s Mystery":70 }[patternEl.value] || 0;
+      const chaos = paletteEl.value==='Chaos' ? 25 : 0;
+      const total = base + sizeMult + patternMult + chaos;
+      priceEl.textContent = `$${total}`;
+    }
+
+    const palettes = {
+      Warm:['#ff8ba7','#ffd6a5','#ffd166','#ffadad','#ffa69e','#ffe5b4'],
+      Cool:['#78ffd6','#a8e6ff','#89c2ff','#5ec2b7','#4dabf7','#2b3950'],
+      Neutral:['#f1f5f9','#e2e8f0','#cbd5e1','#94a3b8','#64748b','#334155'],
+      Chaos:['#78ffd6','#a8e6ff','#ff8ba7','#ffd166','#7cf29a','#c084fc']
+    };
+
+    function drawPreview(){
+      const cols = palettes[paletteEl.value] || palettes.Cool;
+      const svg = previewSVG;
+      svg.innerHTML='';
+      const width = 300, height=220, cell=22; // nice chunky patches
+      let y=0; let idx=0;
+      while(y<height){
+        let x=0;
+        while(x<width){
+          const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+          rect.setAttribute('x',x); rect.setAttribute('y',y);
+          rect.setAttribute('width',cell); rect.setAttribute('height',cell);
+          rect.setAttribute('rx','3');
+          rect.setAttribute('fill', cols[idx % cols.length]);
+          svg.appendChild(rect);
+
+          // pattern flair: triangles for "Flying Geese"
+          if(patternEl.value==='Flying Geese' && Math.random()>.6){
+            const tri = document.createElementNS('http://www.w3.org/2000/svg','path');
+            const d = `M ${x} ${y+cell} L ${x+cell/2} ${y} L ${x+cell} ${y+cell} Z`;
+            tri.setAttribute('d', d);
+            tri.setAttribute('fill', cols[(idx+2)%cols.length]);
+            tri.setAttribute('opacity', .9);
+            svg.appendChild(tri);
+          }
+
+          x += cell + 2; idx++;
+        }
+        y += cell + 2;
+      }
+    }
+
+    function nameGen(){
+      const a = ['Cozy','Midnight','Sunrise','Cedar','Mint','Featherless','Cloud','Cabin','North Star','Whisper','Aurora','Maple'];
+      const b = ['Stitch','Dream','Nest','Haven','Harbor','Patch','Weave','Drift','Hug','Embrace','Wrap','Waltz'];
+      nameEl.textContent = `${a[rand(0,a.length-1)]} ${b[rand(0,b.length-1)]}`;
+    }
+
+    $('#genPreview').addEventListener('click', (e)=>{e.preventDefault(); drawPreview(); priceCalc(); confettiBurst()});
+    $('#genName').addEventListener('click', (e)=>{e.preventDefault(); nameGen()});
+    [sizeEl,paletteEl,patternEl].forEach(el=> el.addEventListener('change', ()=>{priceCalc()}));
+    drawPreview(); priceCalc();
+
+    // --- Newsletter / Contact ---
+    $('#nlForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      $('#nlMsg').textContent = 'You’re on the list! A confirmation just flew— er, was sent to your inbox.';
+      confettiBurst();
+      e.target.reset();
+    });
+    $('#contactForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      $('#contactMsg').textContent = 'Message sent. Jason will reply faster than autocorrect can cause problems.';
+      confettiBurst();
+      e.target.reset();
+    });
+
+    // --- Quail Mode: press Q twice to reveal a waddling not-quail (we used turkey emoji because it’s funny) ---
+    let qCount=0, qTimer=null;
+    const banner = document.getElementById('quailBanner');
+    const bird = document.getElementById('quailBird');
+    window.addEventListener('keydown', (e)=>{
+      if(e.key.toLowerCase()==='q'){
+        qCount++;
+        clearTimeout(qTimer);
+        qTimer = setTimeout(()=> qCount=0, 450);
+        if(qCount>=2){
+          qCount=0;
+          banner.style.display='flex';
+          setTimeout(()=> banner.style.display='none', 3000);
+          bird.style.display='block';
+          bird.classList.remove('waddle');
+          // restart animation
+          void bird.offsetWidth;
+          bird.classList.add('waddle');
+          setTimeout(()=> bird.style.display='none', 12000);
+        }
+      }
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
